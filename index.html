@@ -7,18 +7,11 @@
   <title>HUSTLE — рогалик на костях. Играть бесплатно</title>
   <meta name="description" content="Нанимай артистов, собирай комбинации и обыграй боссов клуба HUSTLE. Собери отряд для Арены костей и играй с друзьями в браузере.">
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="art/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/onest.woff2?v=19" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/poster.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
   <script defer src="lib/three.js"></script>
-  <script defer src="effects.js?v=18"></script>
-  <script defer src="props.js?v=18"></script>
-  <link rel="stylesheet" href="rules.css?v=18">
-  <script defer src="boxer.js?v=18"></script>
-  <script defer src="arena.js?v=18"></script>
-  <script defer src="rules.js?v=18"></script>
-  <script defer src="duet.js?v=18"></script>
-  <script defer src="story.js?v=18"></script>
+  <script defer src="story.js?v=19"></script>
 
 </head>
 <body>
@@ -58,18 +51,18 @@
           <path id="squint" d="M1107 332Q1158 336 1206 383Q1155 355 1107 332M1275 348Q1297 329 1338 322Q1306 336 1275 348" fill="#ffe2a2" opacity="0"/>
         </svg>
         <i class="beam"></i></div>
-      <div aria-hidden="true" class="plate club"><img src="art/footlights14.webp" alt=""></div>
-      <div aria-hidden="true" class="plate cloth"><img src="art/bank.jpg" alt=""></div>
-      <div aria-hidden="true" class="plate projector"><img src="art/backstage.jpg" alt=""></div>
-      <div aria-hidden="true" class="plate ring">
-        <img src="art/arena/ringside.webp" alt="">
+      <div aria-hidden="true" class="plate club" hidden><img decoding="async" data-src="art/footlights14.webp" alt=""></div>
+      <div aria-hidden="true" class="plate cloth" hidden><img fetchpriority="low" decoding="async" data-src="art/bank.webp" alt=""></div>
+      <div aria-hidden="true" class="plate projector" hidden><img fetchpriority="low" decoding="async" data-src="art/backstage.webp" alt=""></div>
+      <div aria-hidden="true" class="plate ring" hidden>
+        <img fetchpriority="low" decoding="async" data-src="art/arena/ringside.webp" alt="">
       </div>
-      <div aria-hidden="true" class="plate screening"><div class="film"><img id="still" alt=""><video muted playsinline preload="none" src="art/entrances/b44.mp4"></video></div></div>
-      <div aria-hidden="true" class="plate dawn"><img src="art/duel12.webp" alt=""></div>
-      <img hidden src="art/curtain.webp" alt="">
+      <div aria-hidden="true" class="plate screening" hidden><div class="film"><img decoding="async" id="still" alt=""><video muted playsinline preload="none" src="art/entrances/b44.mp4"></video></div></div>
+      <div aria-hidden="true" class="plate dawn" hidden><img fetchpriority="low" decoding="async" data-src="art/duel12.webp" alt=""></div>
+      <img hidden id="curtain" data-src="art/curtain.webp" alt="">
       <div id="velvet" hidden><i></i><i></i></div>
-      <div id="gate" hidden><div><img src="art/film/a3.webp" alt=""><img src="art/film/a0.webp" alt=""><img src="art/film/a9.webp" alt=""><img src="art/film/a5.webp" alt=""><img src="art/film/a8.webp" alt=""><img src="art/film/a11.webp" alt=""><img src="art/film/a4.webp" alt=""><img src="art/film/a7.webp" alt=""><img src="art/film/a10.webp" alt=""><img src="art/film/a6.webp" alt=""><img src="art/film/a2.webp" alt=""><img src="art/film/a1.webp" alt=""></div></div>
-      <div id="boom" hidden><i></i><i></i><i></i></div>
+      <div id="gate" hidden><div><img fetchpriority="low" decoding="async" data-src="art/film/a3.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a0.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a9.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a5.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a8.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a11.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a4.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a7.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a10.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a6.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a2.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a1.webp" alt=""></div></div>
+      <div id="boom" hidden><svg viewBox="-128 -128 256 256" aria-hidden="true"></svg></div>
       <i id="light" hidden></i>
       <i id="black" hidden><img alt="" src="art/logo.svg"></i>
     </div>
@@ -147,6 +140,7 @@
         <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Играть бесплатно</span></a>
       </div>
     </section>
+    <div id="shade" aria-hidden="true"></div>
     <canvas id="ink" aria-hidden="true"></canvas>
     <canvas id="world" aria-hidden="true"></canvas>
     <div id="iris" aria-hidden="true" hidden></div>
@@ -164,7 +158,7 @@
       <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 12Q3 10 5 10H10L17 4Q19 2 19 5V27Q19 30 17 28L10 22H5Q3 22 3 20Z"/><g stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"><path class="off" d="M23 13L30 20M23 20L30 13"/><path class="on" d="M23 11Q27 16 23 21M27 6Q35 16 27 26"/></g></svg>
     </button>
     <dialog id="program" aria-label="Программа вечера">
-      <div class="menuArt"><img src="art/ticket.webp" alt=""></div>
+      <div class="menuArt"><img decoding="async" data-src="art/ticket.webp" alt=""></div>
       <form method="dialog"><button aria-label="Закрыть программу">Закрыть <i>×</i></button></form>
       <nav aria-label="Все сцены"></nav>
     </dialog>

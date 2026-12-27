@@ -84,9 +84,11 @@ def check_preview():
 def validate():
     check_preview()
     assets = {"art/entrances/b1.mp4", "art/onest.woff2", "art/matinee.woff2",
-              "art/enamels.webp", "art/charms.webp?v=2", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
-    for frame in ("shop", "synergy", "shield"):
-        assets.update(f"art/arena/{size}-{frame}.webp?v=181" for size in ("m", "d"))
+              "art/casting.svg", "art/enamels.webp", "art/charms.webp?v=2", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
+    for lang in LANGS:
+        folder = "" if lang == "ru" else lang + "/"
+        for frame in ("shop", "synergy", "shield"):
+            assets.update(f"art/arena/{folder}{size}-{frame}.webp?v=181" for size in ("m", "d"))
     titles, descriptions = set(), set()
     for locale, url in ALTERNATES.items():
         path = url[len(SITE):]

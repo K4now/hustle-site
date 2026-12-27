@@ -4,6 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>HUSTLE</title>
+		<meta name="application-version" content="1.8.1">
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -102,6 +103,7 @@ body,#status {background:#161322}
 #status-label {margin-top:1.2rem;font:600 1rem/1.3 system-ui,sans-serif;color:#fff4d8}
 #status-progress {position:static;order:1;margin:.75rem auto 0;width:min(17rem,74vw);height:1rem;border:.17rem solid #423549;border-radius:20px;overflow:hidden;background:#272338;appearance:none;-webkit-appearance:none}
 #status-notice {margin-top:1rem}
+#status .version {order:2;margin:1.15rem auto 0;color:#d4c7b9;font:600 .9rem/1.3 system-ui,sans-serif;letter-spacing:.045em}
 noscript {position:fixed;inset:0;overflow:auto;padding:1rem;padding-top:max(1rem,50vh - 9rem);background:#161322;text-align:center;font:1rem/1.4 system-ui,sans-serif;touch-action:pan-y}
 progress::-webkit-progress-bar {background:#272338}
 progress::-webkit-progress-value {background:#ffc329}
@@ -126,11 +128,12 @@ progress::-moz-progress-bar {background:#ffc329}
 			<label id="status-label" for="status-progress"></label>
 			<progress id="status-progress"></progress>
 			<div id="status-notice" role="alert"></div>
+			<small class="version">HUSTLE 1.8.1</small>
 		</div>
 
-		<script src="index.js?v=119e1a443281bf87cc0c"></script>
+		<script src="index.js?v=d5d7732e2e8d17956020"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":47313844,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":64046124,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const loaderText = {
 	ru: {

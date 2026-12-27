@@ -133,10 +133,10 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		const packed = {"index.wasm":["index.wasm.bin?v=a2be1ed6940eae62104c"],"index.pck":["index.pck.part0.bin?v=ff828115343dda0b1142","index.pck.part1.bin?v=7d34b7663914ff372ce9","index.pck.part2.bin?v=e856f5b99e2a0551cded"]}[file];
+		const packed = {"index.wasm":["index.wasm.bin?v=a2be1ed6940eae62104c"],"index.pck":["index.pck.part0.bin?v=adf96d9cc7803076e116","index.pck.part1.bin?v=758b3c6fd1a956e12864","index.pck.part2.bin?v=b810797e8053ab1356ab"]}[file];
 		async function fetchBundle() {
 			if (!packed) return fetch(file);
-			if (!window.DecompressionStream) throw Error('Обновите браузер, чтобы запустить игру.');
+			if (!window.DecompressionStream) throw Error('DecompressionStream is unavailable.');
 			let index = 0, reader;
 			const stream = new ReadableStream({
 				async pull(controller) {

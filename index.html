@@ -34,9 +34,9 @@
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
   <link rel="preload" href="art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/poster.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=25">
-  <script defer src="lib/three.js?v=22"></script>
-  <script defer src="story.js?v=25"></script>
+  <link rel="stylesheet" href="styles.css?v=8e7928e6e303">
+  <template id="webgl"><script src="lib/three.js?v=22"></script></template>
+  <script defer src="story.js?v=27e390dcc085"></script>
 
 </head>
 <body>
@@ -148,7 +148,7 @@
       <button class="fitting" aria-label="Change the look of the right die" hidden><span></span></button>
     </section>
     <section class="scene arena" aria-labelledby="ring-title" inert>
-      <canvas class="arena-art" aria-hidden="true"></canvas>
+      <canvas class="arena-art" width="1" height="1" aria-hidden="true"></canvas>
       <button id="rival" tabindex="-1" aria-label="Punch the cactus"></button>
       <div class="arena-copy copy">
         <h2 id="ring-title">Dice Arena</h2>
@@ -182,7 +182,7 @@
     </section>
     <div id="shade" aria-hidden="true"></div>
     <canvas id="ink" aria-hidden="true"></canvas>
-    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="world" width="1" height="1" hidden aria-hidden="true"></canvas>
     <div id="iris" aria-hidden="true" hidden></div>
     <div id="glitter" aria-hidden="true"></div>
     <div id="dust" aria-hidden="true"></div>
@@ -192,9 +192,9 @@
       <button id="home" aria-label="Back to top"><img src="art/logo.svg" alt="HUSTLE"></button>
       <a class="action small" data-source="Play" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg>Play</a>
     </header>
-    <button class="step cue" id="step"><span><svg viewBox="0 0 58 68" aria-hidden="true"><use href="#glove"/></svg></span><b>Scroll down</b></button>
-    <nav id="chapters" aria-label="Chapters"></nav>
-    <button id="sound" aria-label="Sound effects" aria-pressed="false" title="Sound on">
+    <button class="step cue" id="step" data-view="0"><span><svg viewBox="0 0 58 68" aria-hidden="true"><use href="#glove"/></svg></span><b>Scroll down</b></button>
+    <nav id="chapters" class="chapters" aria-label="Chapters"></nav>
+    <button id="sound" class="sound" aria-label="Sound effects" aria-pressed="false" title="Sound on">
       <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 12Q3 10 5 10H10L17 4Q19 2 19 5V27Q19 30 17 28L10 22H5Q3 22 3 20Z"/><g stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"><path class="off" d="M23 13L30 20M23 20L30 13"/><path class="on" d="M23 11Q27 16 23 21M27 6Q35 16 27 26"/></g></svg>
     </button>
     <dialog id="program" aria-label="Tonight’s program">
@@ -203,11 +203,10 @@
       <nav aria-label="All scenes"></nav>
     </dialog>
   </main>
-  <div id="track" aria-hidden="true"></div>
   <noscript>
     <style>
       html,body{overflow:auto;height:auto}
-      #stage,#track{display:none}
+      #stage{display:none}
       .plain{margin:auto;max-width:42rem;padding:1.5rem;color:var(--ivory)}
       .plain img{max-width:100%;height:auto}
       .plain nav{display:flex;gap:1rem;flex-wrap:wrap}

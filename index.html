@@ -9,9 +9,9 @@
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
   <link rel="preload" href="art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/poster.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
   <script defer src="lib/three.js?v=22"></script>
-  <script defer src="story.js?v=23"></script>
+  <script defer src="story.js?v=24"></script>
 
 </head>
 <body>
@@ -75,7 +75,7 @@
     <section class="scene opening" aria-label="HUSTLE">
       <div class="keyart copy">
         <h1><img src="art/logo.svg" alt="HUSTLE"></h1>
-        <p>A dice roguelike where your troupe takes on the bosses of a nightclub.</p>
+        <p>A dice roguelike set in a 1930s cartoon. The bosses bend the rules. Your dice have tricks of their own.</p>
         <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Play for free</span></a>
       </div>
       <button id="tip"><span>Roll the dice</span><svg aria-hidden="true" viewBox="0 0 46 58"><path d="M5 3C6 24 28 20 34 51M22 42L34 52 41 38"/></svg></button>
@@ -83,14 +83,14 @@
     <section class="lobby" aria-labelledby="invitation" inert>
       <div class="lobby-copy copy">
         <h2 id="invitation">Eight dice<br>on the table</h2>
-        <p>Matching dice score points. You can keep a pair and reroll the rest for a triple.</p>
+        <p>A pair earns points. Holding it and rerolling the other dice can turn it into three of a kind.</p>
         <button id="throw" class="action"><span>Take your first turn</span><svg><use href="#next"/></svg></button>
       </div>
     </section>
     <section class="scene lesson" aria-labelledby="how" inert>
       <div class="centerhead copy">
         <h2 id="how">Three fours</h2>
-        <p id="prompt" aria-live="polite">Three matching dice make a triple worth 100 points.</p>
+        <p id="prompt" aria-live="polite">Three fours make a triple worth 100 points.</p>
       </div>
       <div id="tray" role="group" aria-label="First roll"></div>
       <div class="result copy">
@@ -101,7 +101,7 @@
     <section class="scene cast" aria-labelledby="who" inert>
       <div class="centerhead copy">
         <h2 id="who">Dice on stage</h2>
-        <p>Each performer takes the place of a regular die and brings a special trick.</p>
+        <p>A performer takes the place of a regular die. Each one has a signature trick.</p>
       </div>
       <div id="wheel" role="group" aria-label="Performers"></div>
       <div class="cast-note copy">
@@ -116,7 +116,7 @@
     <section class="scene shop" aria-labelledby="wardrobe" inert>
       <div class="copy shop-copy">
         <h2 id="wardrobe">Wardrobe</h2>
-        <p>The dice come in eight looks, each with its own colors and markings on the faces.</p>
+        <p>Eight looks, from Footlights to All-in. Each has its own emblem on the 1.</p>
         <button id="shuffle" class="action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6H5C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18H5Q7 18 9 15M14 9Q16 6 18 6H21M18 3L21 6L18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle looks</button>
       </div>
       <button class="fitting" aria-label="Change the look of the left die" hidden><span></span></button>
@@ -127,7 +127,7 @@
       <button id="rival" tabindex="-1" aria-label="Punch the cactus"></button>
       <div class="arena-copy copy">
         <h2 id="ring-title">Dice Arena</h2>
-        <p>Teams of dice fight in the ring. Up to eight players can face friends or bots on one device.</p>
+        <p>A triple shields the middle die. Up to eight players can battle friends or bots on one device.</p>
       </div>
       <div class="arena-actions copy">
         <button id="punch" class="action"><img src="art/arena/glove.svg" alt=""><span>Attack</span></button>
@@ -151,7 +151,7 @@
     <section class="scene ending" aria-labelledby="end" inert>
       <div class="last-copy copy">
         <h2 id="end">24 tables</h2>
-        <p>A boss guards every third table.<br>Each boss changes the rules.</p>
+        <p>A boss sits at every third table.<br>Can your troupe beat the whole club?</p>
         <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Play for free</span></a>
       </div>
     </section>

@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import hashlib
 import json
 import re
 import struct
@@ -12,7 +13,7 @@ from collections import defaultdict
 from html.parser import HTMLParser
 from http.client import HTTPException
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,7 +85,7 @@ def check_preview():
 def validate():
     check_preview()
     assets = {"art/entrances/b1.mp4", "art/onest.woff2", "art/matinee.woff2",
-              "art/casting.svg", "art/enamels.webp", "art/charms.webp?v=2", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
+              "sound/foley.mp3?v=1", "art/film/gate-phone.webp", "art/casting.svg", "art/enamels.webp", "art/charms.webp?v=2", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
     for lang in LANGS:
         folder = "" if lang == "ru" else lang + "/"
         for frame in ("shop", "synergy", "shield"):
@@ -137,8 +138,20 @@ def validate():
     game = Page(local("game/index.html"))
     loader = next((t["src"] for t in game.tags["script"] if t.get("src", "").split("?")[0] == "index.js"), None)
     require(loader and game.tags["canvas"], "Missing game loader or canvas")
+    loader_bytes = local("game/index.js").read_bytes()
+    # A stock Godot re-export used to resume at touchstart, before activation.
+    # Reject only the known unguarded callback. The guard may be refactored.
+    unguarded_resume = r"""function\s+_godot_audio_resume\s*\(\s*\)\s*\{\s*
+        if\s*\(\s*GodotAudio\.ctx\s*&&\s*GodotAudio\.ctx\.state\s*!==?\s*['"]running['"]\s*\)\s*
+        (?:\{\s*GodotAudio\.ctx\.resume\(\)\s*;?\s*\}|GodotAudio\.ctx\.resume\(\)\s*;?)\s*\}"""
+    loader_js = loader_bytes.decode("utf-8")
+    require(not re.search(unguarded_resume, loader_js, re.X),
+            "Stock Godot audio callback restored. Guard resume() until user activation.")
+    stamp = parse_qs(urlsplit(loader).query).get("v", [""])[0]
+    if re.fullmatch("[a-f0-9]{20}", stamp):
+        require(hashlib.sha256(loader_bytes).hexdigest()[:20] == stamp, "Stale game index.js version")
     assets.add("game/" + loader)
-    parts = re.findall(r'"(index\.(?:wasm|pck\.part\d+)\.bin(?:\?[^"]*)?)"', local("game/index.js").read_text())
+    parts = re.findall(r'"(index\.(?:wasm|pck\.part\d+)\.bin(?:\?[^"]*)?)"', loader_js)
     # Validate the game's gzip streams locally in the exact order used by its loader.
     for kind, signature in (("wasm", b"\x00asm"), ("pck", b"GDPC")):
         packed = b"".join(local("game/" + part).read_bytes() for part in parts if part.startswith("index." + kind))

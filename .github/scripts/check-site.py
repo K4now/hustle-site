@@ -84,7 +84,7 @@ def check_preview():
 def validate():
     check_preview()
     assets = {"art/entrances/b1.mp4", "art/onest.woff2", "art/matinee.woff2",
-              "art/enamels.webp", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
+              "art/enamels.webp", "art/charms.webp", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
     titles, descriptions = set(), set()
     for locale, url in ALTERNATES.items():
         path = url[len(SITE):]
@@ -122,7 +122,7 @@ def validate():
         require(SITE + "game/index.html" in targets, f"{url} missing game link")
         sources = [t["src"] for t in tags["script"] + tags["img"] if "src" in t]
         sources += [t["href"] for t in links if t.get("rel") == "stylesheet"]
-        for name in ("story.js", "lib/three.js", "styles.css", "art/poster.webp"):
+        for name in ("story.js", "lib/three.js", "styles.css", "previews.css", "art/poster.webp"):
             src = next((s for s in sources if urljoin(base, s).split("?")[0] == SITE + name), None)
             require(src, f"{url} bad asset reference: {name}")
             assets.add(urljoin(base, src)[len(SITE):])

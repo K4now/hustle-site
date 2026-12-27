@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>HUSTLE · Правки кубиков</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>HUSTLE</strong><span> / Кубики</span><button id="save">↓ Выгрузить JSON</button></header>
+<main>
+<aside><h3>Коллекция <small id="count"></small></h3><input id="search" type="search" placeholder="Поиск по названию или №"><nav></nav></aside>
+<section>
+<div class="row"><button id="prev" aria-label="Предыдущий">←</button><div><h1></h1><small id="meta"></small></div><button id="next" aria-label="Следующий">→</button></div>
+<div class="stage"><div id="cube"></div></div>
+<center>Тяните для вращения · нажмите на пиксель</center>
+<h3>Развёртка <small>224 × 224 px</small></h3><div id="net"></div>
+</section>
+<article><h3>Пиксель <small id="coords"></small></h3>
+<canvas width="345" height="165" title="Нажмите для уточнения пикселя"></canvas>
+<small id="hint">Выберите точку на кубике или развёртке</small>
+<textarea disabled placeholder="Что исправить в этом месте?" maxlength="4000"></textarea>
+<button id="add" disabled>Добавить правку</button>
+<h3>Все правки <small id="total"></small></h3><div id="list"></div>
+<small id="status">Хранятся в этом браузере</small></article>
+</main><script type="module" src="app.js"></script></html>

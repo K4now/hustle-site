@@ -1,23 +1,46 @@
 const $=s=>document.querySelector(s)
-const data=await fetch('dice.json').then(r=>r.json())
+const data=await fetch('dice.json?v=2').then(r=>r.json())
 const cube=$('#cube'),net=$('#net'),stage=$('.stage'),note=$('textarea'),add=$('#add'),canvas=$('canvas'),ctx=canvas.getContext('2d')
 const key='hustle.dice.v1', size=224
-let edits=[],id=35,point=null,img,rx=-25,ry=-34,drag
+let edits=[],id=93,point=null,img,rx=-25,ry=-34,drag
 try{edits=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-const layout=['2/2','1/2','2/3','2/1','3/2','2/4']
-const angles=['Y(0deg)','X(90deg)','Y(90deg)','Y(-90deg)','X(-90deg)','Y(180deg)']
+let portrait,preview,show=true,live=true
+const surface=document.createElement('canvas')
+surface.id='live'
+stage.append(surface)
+function update(){
+ surface.hidden=!preview||!live
+ cube.hidden=!surface.hidden
+ if(!surface.hidden&&img?.naturalWidth)preview.load(img,data[id].website,show)
+ const front=$('#net [data-face="3"]')
+ if(front&&img?.naturalWidth){
+  portrait=show&&!surface.hidden?preview.portrait():null
+  front.style.backgroundImage=portrait?'url('+portrait.toDataURL()+')':'url('+id+'.webp)'
+  front.style.backgroundSize=portrait?'100% 100%':'600% 100%'
+ }
+ $('#actor').classList.toggle('active',show)
+ $('#mode').textContent=live?'Статика':'Как на сайте'
+}
+$('#actor').onclick=()=>{show=!show;live=true;update()}
+$('#mode').onclick=()=>{live=!live;update()}
+$('#throw').onclick=()=>{if(!live){live=true;update()}preview?.toss()}
+import('./stage.js').then(m=>m.makePreview(surface)).then(v=>{preview=v;update()}).catch(e=>{console.warn(e);$('.controls').style.display='none';surface.remove();cube.hidden=false})
+surface.hidden=true
+const layout=['2/3','3/2','2/4','2/2','1/2','2/1']
+const angles=['Y(90deg)','X(-90deg)','Y(180deg)','Y(0deg)','X(90deg)','Y(-90deg)']
 const clamp=n=>Math.min(223,Math.max(0,Math.floor(n)))
 function rotate(){cube.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'}
 rotate()
 stage.onpointerdown=e=>{
  const f=e.target.closest('.face')
- drag={x:e.clientX,y:e.clientY,rx,ry,p:f&&{face:+f.dataset.face,x:clamp(e.offsetX*size/f.offsetWidth),y:clamp(e.offsetY*size/f.offsetHeight)}}
+ drag={x:e.clientX,y:e.clientY,rx,ry,p:!surface.hidden?preview.pick(e.clientX,e.clientY):f&&{face:+f.dataset.face,x:clamp(e.offsetX*size/f.offsetWidth),y:clamp(e.offsetY*size/f.offsetHeight)}}
  stage.setPointerCapture(e.pointerId)
 }
 stage.onpointermove=e=>{
  if(!drag)return
  const x=e.clientX-drag.x,y=e.clientY-drag.y
  if(Math.hypot(x,y)>4||drag.moved){
+  if(!surface.hidden){preview.turn(x-(drag.dx||0),y-(drag.dy||0));drag.dx=x;drag.dy=y}
   drag.moved=true
   rx=drag.rx-y*.65
   ry=drag.ry+x*.65
@@ -29,10 +52,11 @@ stage.onpointerup=()=>{if(drag?.p&&!drag.moved)pick(drag.p);drag=null}
 function catalog(){
  const q=$('#search').value.toLowerCase().trim()
  $('nav').replaceChildren()
- data.forEach((d,i)=>{
+ data.map((d,i)=>i).sort((a,b)=>(a+10)%103-(b+10)%103).forEach(i=>{
+  const d=data[i]
   if(![d.name,d.dots,i].join(' ').toLowerCase().includes(q))return
   const el=document.createElement('button')
-  el.innerHTML='<i style="background-image:url('+i+'.webp)"></i>'+d.name
+  el.innerHTML=(i>=93?'★ ':'')+'<i style="background-image:url('+i+'.webp)"></i>'+d.name
   el.dataset.id=i
   el.onclick=()=>openDie(i)
   $('nav').append(el)
@@ -60,7 +84,7 @@ function openDie(i){
  $('h1').textContent=d.name
  $('#meta').textContent='№ '+i+' · Точки «'+d.dots+'»'
  img=new Image()
- img.onload=()=>{if(point)zoom();else{ctx.imageSmoothingEnabled=true;for(let j=0;j<3;j++)ctx.drawImage(img,j*224,0,224,224,7+112*j,29,106,106)}}
+ img.onload=()=>{update();if(point)zoom();else{ctx.imageSmoothingEnabled=true;for(let j=0;j<3;j++)ctx.drawImage(img,j*224,0,224,224,7+112*j,29,106,106)}}
  img.src=i+'.webp'
  for(const parent of [cube,net]){
   parent.replaceChildren()
@@ -104,7 +128,7 @@ function marks(){
  })
 }
 function pick(p){
- point={...p,id}
+ point={...p,id,mode:surface.hidden?'flat':'landing',expression:!surface.hidden&&show&&p.face===3}
  note.disabled=false
  zoom()
  marks()
@@ -115,7 +139,9 @@ function zoom(){
  const {x,y,face}=point
  ctx.imageSmoothingEnabled=false
  ctx.clearRect(0,0,345,165)
- ctx.drawImage(img,face*size,0,size,size,(11-x)*15,(5-y)*15,size*15,size*15)
+ if(point.expression&&portrait)ctx.drawImage(portrait,(11-x)*15,(5-y)*15,size*15,size*15)
+ else ctx.drawImage(img,face*size,0,size,size,(11-x)*15,(5-y)*15,size*15,size*15)
+ if(point.expression)point.expressionPixel={x:Math.floor(x*192/224),y:Math.floor(y*192/224)}
  point.rgba=Array.from(ctx.getImageData(172,82,1,1).data)
  ctx.strokeStyle='#000'
  ctx.lineWidth=4
@@ -149,7 +175,7 @@ function refresh(){
   const go=document.createElement('button'),del=document.createElement('button')
   go.innerHTML='<small>'+data[p.id].name+' · '+(p.face+1)+' · '+p.x+', '+p.y+'</small>'
   go.append(p.instruction)
-  go.onclick=()=>{openDie(p.id);pick(p);canvas.scrollIntoView({block:'nearest'})}
+  go.onclick=()=>{show=!!p.expression;live=p.mode!=='flat';openDie(p.id);pick(p);canvas.scrollIntoView({block:'nearest'})}
   del.textContent='×'
   del.title='Удалить правку'
   del.onclick=()=>{edits.splice(i,1);refresh()}
@@ -161,7 +187,7 @@ function refresh(){
 $('#save').onclick=()=>{
  const json={project:'HUSTLE',version:1,source:'hustle/godot/contact_art.gd · face()',coordinates:'224x224 rendered face, origin top left, x right y down, zero-based. face index 0..5. RGBA 0..255. Preserve unrelated details.',edits:edits.map(p=>{
  const d=data[p.id]
- return {...p,die:d,value:d.faces[p.face],image:new URL(p.id+'.webp',location.href).href,imageX:p.face*size+p.x,imageY:p.y,...(d.enamel>0?{atlas:'hustle/godot/art/style_faces.png',atlasX:d.enamel%8*size+p.x,atlasY:Math.floor(d.enamel/8)*size+p.y}:{})}
+ return {...p,die:d,value:d.faces[p.face],image:new URL(p.id+'.webp',location.href).href,imageX:p.face*size+p.x,imageY:p.y,...(d.website!==undefined?{source:'hustle-site/story.js',surface:p.expression?'duet.js face()':d.website<0?'props.js enamel':'wardrobe.js printDie',textureSize:d.website<0?null:160}:d.enamel>0?{atlas:'hustle/godot/art/style_faces.png',atlasX:d.enamel%8*size+p.x,atlasY:Math.floor(d.enamel/8)*size+p.y}:{})}
  })}
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify(json,null,2)],{type:'application/json'}))

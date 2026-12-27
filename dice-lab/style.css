@@ -41,3 +41,8 @@ canvas{background:#211e2c;cursor:crosshair;image-rendering:pixelated}
 @media(max-width:720px){main{display:block}header span{display:none}section{min-height:0;padding:10px 16px}h1{font-size:24px}.stage{height:212px;--s:112px}section h3{margin-top:12px}#net{max-width:380px}article{padding:16px}header{position:sticky;top:0;background:#14121c;z-index:5}textarea,input{font-size:16px}}
 @media(min-width:1051px){#net{max-width:min(100%,max(330px,calc(86vh - 345px)))}}
 canvas{background:#211e2c center/cover}
+#live{width:100%;height:100%;position:absolute;inset:0;background:none;margin:0;image-rendering:auto;cursor:grab}
+.stage{position:relative}
+.controls{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.controls button{padding:7px 12px}
+#throw{background:var(--gold);color:#17131e}

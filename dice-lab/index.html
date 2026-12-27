@@ -1,13 +1,13 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>HUSTLE · Правки кубиков</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <header><strong>HUSTLE</strong><span> / Кубики</span><button id="save">↓ Выгрузить JSON</button></header>
 <main>
 <aside><h3>Коллекция <small id="count"></small></h3><input id="search" type="search" placeholder="Поиск по названию или №"><nav></nav></aside>
 <section>
 <div class="row"><button id="prev" aria-label="Предыдущий">←</button><div><h1></h1><small id="meta"></small></div><button id="next" aria-label="Следующий">→</button></div>
 <div class="stage"><div id="cube"></div></div>
-<center>Тяните для вращения · нажмите на пиксель</center>
+<div class="controls"><button id="throw">Бросить</button><button id="actor" class="active">С лицом</button><button id="mode">Как на сайте</button></div><center>Тяните для вращения · нажмите на пиксель</center>
 <h3>Развёртка <small>224 × 224 px</small></h3><div id="net"></div>
 </section>
 <article><h3>Пиксель <small id="coords"></small></h3>
@@ -17,4 +17,4 @@
 <button id="add" disabled>Добавить правку</button>
 <h3>Все правки <small id="total"></small></h3><div id="list"></div>
 <small id="status">Хранятся в этом браузере</small></article>
-</main><script type="module" src="app.js"></script></html>
+</main><script src="../lib/three.js"></script><script type="module" src="app.js?v=2"></script></html>

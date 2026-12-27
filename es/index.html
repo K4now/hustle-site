@@ -44,9 +44,9 @@
     }
   </script>
   <link rel="preload" href="../art/poster.webp" as="image">
-  <link rel="stylesheet" href="../styles.css?v=e693060b065b">
+  <link rel="stylesheet" href="../styles.css?v=aae3b4cb3aa5">
   <script defer src="../lib/three.js?v=22"></script>
-  <script defer src="../story.js?v=2d407dd61408"></script>
+  <script defer src="../story.js?v=682302d4ca3b"></script>
 
 </head>
 <body>
@@ -100,8 +100,6 @@
           <img fetchpriority="low" decoding="async" data-src="../art/duel12.webp?v=22" alt="">
         </picture>
       </div>
-      <img hidden id="curtain" data-src="../art/curtain.webp" alt="">
-      <div id="velvet" hidden><i></i><i></i></div>
       <div id="gate" hidden><div><img fetchpriority="low" decoding="async" data-src="../art/film/a3.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a0.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a9.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a5.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a8.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a11.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a4.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a7.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a10.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a6.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a2.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a1.webp" alt=""></div></div>
       <div id="boom" hidden><svg viewBox="-128 -128 256 256" aria-hidden="true"></svg></div>
       <i id="light" hidden></i>
@@ -178,7 +176,7 @@
         <div class="controls">
           <button class="arrow prev" aria-label="Jefe anterior"><svg><use href="#next"/></svg></button>
 
-          <button class="arrow next" aria-label="Siguiente jefe"><svg><use href="#next"/></svg><svg class="reel-clock" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="100"/></svg></button>
+          <button class="arrow next" aria-label="Siguiente jefe"><svg><use href="#next"/></svg></button>
           <button id="replay" hidden aria-label="Repetir entrada del jefe"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg>Repetir</button>
         </div>
       </div>
@@ -193,7 +191,6 @@
     <div id="shade" aria-hidden="true"></div>
     <canvas id="ink" aria-hidden="true"></canvas>
     <canvas id="world" width="1" height="1" hidden aria-hidden="true"></canvas>
-    <div id="iris" aria-hidden="true" hidden></div>
     <div id="glitter" aria-hidden="true"></div>
     <div id="dust" aria-hidden="true"></div>
     <div class="paper" aria-hidden="true"></div>

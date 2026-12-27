@@ -1,6 +1,6 @@
 {
-  "license": "CC0-1.0",
-  "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "effectsLicense": "CC0-1.0",
+  "effectsLicenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
   "fields": [
     "creator",
     "source",
@@ -8,65 +8,17 @@
     "endSeconds"
   ],
   "effects": {
-    "sentry-snore": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/481742/",
-      2.266,
-      3.487
-    ],
-    "cerberus-bark-a": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/479632/",
-      22.047,
-      22.292
-    ],
-    "cerberus-bark-b": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/479638/",
-      11.823,
-      12.068
-    ],
-    "cerberus-snarl": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/479633/",
-      65.597,
-      66.522
-    ],
-    "harlequin-gust": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/481146/",
-      12.165,
-      14.078
-    ],
-    "dragon-fire": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/675519/",
-      9.047,
-      10.053
-    ],
     "pendulum-chain": [
       "craigsmith",
       "https://freesound.org/people/craigsmith/sounds/675456/",
       2.641,
       3.404
     ],
-    "pendulum-bell": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/438202/",
-      2.216,
-      3.955
-    ],
     "moneylender-coins": [
       "craigsmith",
       "https://freesound.org/people/craigsmith/sounds/675941/",
       15.113,
       15.765
-    ],
-    "eclipse-ghost": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/675368/",
-      17.254,
-      19.311
     ],
     "magician-ding": [
       "craigsmith",
@@ -128,12 +80,6 @@
       2.811,
       3.376
     ],
-    "maestro-pencil": [
-      "odilonmarcenaro",
-      "https://freesound.org/people/odilonmarcenaro/sounds/615052/",
-      0.247,
-      0.675
-    ],
     "mime-drop": [
       "craigsmith",
       "https://freesound.org/people/craigsmith/sounds/438826/",
@@ -158,18 +104,6 @@
       6.127,
       6.5
     ],
-    "bonk": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/438620/",
-      4.025,
-      4.889
-    ],
-    "whistle": [
-      "craigsmith",
-      "https://freesound.org/people/craigsmith/sounds/845936/",
-      0.012,
-      0.659
-    ],
     "strongman-metal": [
       "craigsmith",
       "https://freesound.org/people/craigsmith/sounds/675461/",
@@ -177,5 +111,22 @@
       2.713
     ]
   },
-  "notes": "Trimmed, mixed and levelled for HUSTLE. strongman-drop includes strongman-metal."
+  "hustle": {
+    "dice": {
+      "toss": "toon/toss",
+      "skid": "toon/brake",
+      "land": "toon/land",
+      "hop": "toon/solo",
+      "slide": "toon/slide",
+      "clack": "toon/stack",
+      "zip": "toon/whirl",
+      "spring": "answers/01",
+      "blink": "answers/03",
+      "shimmer": "answers/07",
+      "bells": "answers/41",
+      "twinkle": "answers/49"
+    },
+    "films": "Original AAC from the nine HUSTLE entrance masters, by boss ID. No added music."
+  },
+  "notes": "The CC0 license applies to entries in effects only. Trimmed and levelled for HUSTLE. strongman-drop includes strongman-metal."
 }

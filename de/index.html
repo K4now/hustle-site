@@ -32,11 +32,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"HUSTLE","description":"Kombiniere acht Würfel und fordere die Bosse im Nachtclub heraus. HUSTLE läuft ohne Download. In der Arena spielen bis zu 8 Personen an einem Gerät.","url":"https://k4now.github.io/hustle-site/de/","image":"https://k4now.github.io/hustle-site/art/hustle.jpg","isAccessibleForFree":true,"gamePlatform":"Web browser","genre":"Dice roguelike","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":8},"inLanguage":["en","ru","es","pt","de","fr"],"potentialAction":{"@type":"PlayAction","target":"https://k4now.github.io/hustle-site/game/index.html?lang=de"}}</script>
   <!-- /search -->
   <link rel="icon" href="../art/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
+  <script data-src="../art/">
+    // Local file previews can use the CSS fonts but not a CORS preload.
+    if(location.protocol!=='file:'){
+      for(const file of ['matinee.woff2?v=30','onest.woff2?v=22']){
+        const font=document.createElement('link');
+        Object.assign(font,{rel:'preload',as:'font',type:'font/woff2',crossOrigin:'anonymous',
+          href:document.currentScript.dataset.src+file});
+        document.head.append(font);
+      }
+    }
+  </script>
   <link rel="preload" href="../art/poster.webp" as="image">
-  <link rel="stylesheet" href="../styles.css?v=20f0721c7f24">
+  <link rel="stylesheet" href="../styles.css?v=e693060b065b">
   <script defer src="../lib/three.js?v=22"></script>
-  <script defer src="../story.js?v=f9fe12fba799"></script>
+  <script defer src="../story.js?v=2d407dd61408"></script>
 
 </head>
 <body>
@@ -126,7 +136,7 @@
     <section class="scene cast" aria-labelledby="who" inert>
       <div class="centerhead copy">
         <h2 id="who">Würfel auf der Bühne</h2>
-        <p>Beim Casting kannst du einen Würfel gegen einen Künstler tauschen. Jeder hat seinen eigenen Trick.</p>
+        <p>Wer kommt für einen Würfel ins Spiel?</p>
       </div>
       <div id="wheel" data-source-label="Performers" role="group" aria-label="Künstler"></div>
       <div class="cast-note copy">
@@ -218,7 +228,7 @@
       <p>Mit acht Würfeln gegen den ganzen Club.</p>
       <a href="../game/index.html?lang=de">Gratis spielen</a>
       <p>Ein Paar bringt 40 Punkte. Gleich ausspielen oder behalten und auf einen Drilling für 100 hoffen?</p>
-      <p>Beim Casting kannst du einen Würfel gegen einen Künstler tauschen. Jeder hat seinen eigenen Trick.</p>
+      <p>Wer kommt für einen Würfel ins Spiel?</p>
       <p>Deine Würfel kämpfen für dich. Spiel mit Freunden oder gegen Bots. Bis zu acht an einem Gerät.</p>
       <nav aria-label="Sprache">
         <a lang="en" href="../en/">English</a><a lang="ru" href="../ru/">Русский</a><a lang="es" href="../es/">Español</a>

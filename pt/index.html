@@ -32,11 +32,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"HUSTLE","description":"Oito dados contra os chefes da casa noturna. Faça combinações em HUSTLE sem baixar nada. Na Arena, até 8 pessoas jogam no mesmo aparelho.","url":"https://k4now.github.io/hustle-site/pt/","image":"https://k4now.github.io/hustle-site/art/hustle.jpg","isAccessibleForFree":true,"gamePlatform":"Web browser","genre":"Dice roguelike","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":8},"inLanguage":["en","ru","es","pt","de","fr"],"potentialAction":{"@type":"PlayAction","target":"https://k4now.github.io/hustle-site/game/index.html?lang=pt"}}</script>
   <!-- /search -->
   <link rel="icon" href="../art/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
+  <script data-src="../art/">
+    // Local file previews can use the CSS fonts but not a CORS preload.
+    if(location.protocol!=='file:'){
+      for(const file of ['matinee.woff2?v=30','onest.woff2?v=22']){
+        const font=document.createElement('link');
+        Object.assign(font,{rel:'preload',as:'font',type:'font/woff2',crossOrigin:'anonymous',
+          href:document.currentScript.dataset.src+file});
+        document.head.append(font);
+      }
+    }
+  </script>
   <link rel="preload" href="../art/poster.webp" as="image">
-  <link rel="stylesheet" href="../styles.css?v=20f0721c7f24">
+  <link rel="stylesheet" href="../styles.css?v=e693060b065b">
   <script defer src="../lib/three.js?v=22"></script>
-  <script defer src="../story.js?v=f9fe12fba799"></script>
+  <script defer src="../story.js?v=2d407dd61408"></script>
 
 </head>
 <body>
@@ -126,7 +136,7 @@
     <section class="scene cast" aria-labelledby="who" inert>
       <div class="centerhead copy">
         <h2 id="who">Dados em cena</h2>
-        <p>Na audição, troque um dado comum por um artista. Cada um tem seu truque.</p>
+        <p>Quem entra no lugar de um dado comum?</p>
       </div>
       <div id="wheel" data-source-label="Performers" role="group" aria-label="Artistas"></div>
       <div class="cast-note copy">
@@ -218,7 +228,7 @@
       <p>Você tem oito dados para vencer o clube inteiro.</p>
       <a href="../game/index.html?lang=pt">Jogue grátis</a>
       <p>Um par vale 40 pontos. Vai jogar agora ou guardar o par e tentar uma trinca de 100?</p>
-      <p>Na audição, troque um dado comum por um artista. Cada um tem seu truque.</p>
+      <p>Quem entra no lugar de um dado comum?</p>
       <p>Os dados lutam por você. Jogue com amigos ou contra bots. Até oito jogadores no mesmo aparelho.</p>
       <nav aria-label="Idioma">
         <a lang="en" href="../en/">English</a><a lang="ru" href="../ru/">Русский</a><a lang="es" href="../es/">Español</a>

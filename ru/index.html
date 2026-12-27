@@ -32,11 +32,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"HUSTLE","description":"Восемь костей против боссов ночного клуба. Собирай комбинации в HUSTLE прямо в браузере без скачивания. На Арене — до 8 игроков на одном устройстве.","url":"https://k4now.github.io/hustle-site/ru/","image":"https://k4now.github.io/hustle-site/art/hustle.jpg","isAccessibleForFree":true,"gamePlatform":"Web browser","genre":"Dice roguelike","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":8},"inLanguage":["en","ru","es","pt","de","fr"],"potentialAction":{"@type":"PlayAction","target":"https://k4now.github.io/hustle-site/game/index.html?lang=ru"}}</script>
   <!-- /search -->
   <link rel="icon" href="../art/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="../art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
+  <script data-src="../art/">
+    // Local file previews can use the CSS fonts but not a CORS preload.
+    if(location.protocol!=='file:'){
+      for(const file of ['matinee.woff2?v=30','onest.woff2?v=22']){
+        const font=document.createElement('link');
+        Object.assign(font,{rel:'preload',as:'font',type:'font/woff2',crossOrigin:'anonymous',
+          href:document.currentScript.dataset.src+file});
+        document.head.append(font);
+      }
+    }
+  </script>
   <link rel="preload" href="../art/poster.webp" as="image">
-  <link rel="stylesheet" href="../styles.css?v=20f0721c7f24">
+  <link rel="stylesheet" href="../styles.css?v=e693060b065b">
   <script defer src="../lib/three.js?v=22"></script>
-  <script defer src="../story.js?v=f9fe12fba799"></script>
+  <script defer src="../story.js?v=2d407dd61408"></script>
 
 </head>
 <body>
@@ -126,7 +136,7 @@
     <section class="scene cast" aria-labelledby="who" inert>
       <div class="centerhead copy">
         <h2 id="who">Кости-артисты</h2>
-        <p>На кастинге можно заменить обычную кость артистом. У каждого свой трюк.</p>
+        <p>Кого возьмёшь вместо обычной кости?</p>
       </div>
       <div id="wheel" data-source-label="Performers" role="group" aria-label="Артисты"></div>
       <div class="cast-note copy">
@@ -218,7 +228,7 @@
       <p>У тебя восемь костей, чтобы обыграть весь клуб.</p>
       <a href="../game/index.html?lang=ru">Играть бесплатно</a>
       <p>Пара уже стоит 40 очков. Сыграть её сразу или оставить и попробовать собрать тройку за 100?</p>
-      <p>На кастинге можно заменить обычную кость артистом. У каждого свой трюк.</p>
+      <p>Кого возьмёшь вместо обычной кости?</p>
       <p>Кости сражаются за тебя. Играй с друзьями или против ботов — до восьми игроков на одном устройстве.</p>
       <nav aria-label="Язык">
         <a lang="en" href="../en/">English</a><a lang="ru" href="../ru/">Русский</a><a lang="es" href="../es/">Español</a>

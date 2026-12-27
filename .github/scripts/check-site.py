@@ -83,7 +83,8 @@ def check_preview():
 
 def validate():
     check_preview()
-    assets = {"art/entrances/b1.mp4", "art/onest.woff2", PREVIEW}
+    assets = {"art/entrances/b1.mp4", "art/onest.woff2", "art/matinee.woff2",
+              "art/enamels.webp", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
     titles, descriptions = set(), set()
     for locale, url in ALTERNATES.items():
         path = url[len(SITE):]

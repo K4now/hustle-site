@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+<style>.tall{display:none}@media(max-aspect-ratio:1/1){.wide{display:none}.tall{display:inline}}</style>
+<defs>
+ <radialGradient id="warm" cx="50%" cy="74%" r="62%">
+  <stop stop-color="#f7a43f"/><stop offset=".35" stop-color="#a8322b"/><stop offset=".78" stop-color="#831f2e"/><stop offset="1" stop-color="#441626"/>
+ </radialGradient>
+ <linearGradient id="boards" x2="0" y2="1">
+  <stop stop-color="#7a382e"/><stop offset=".26" stop-color="#51232a"/><stop offset=".74" stop-color="#2a1520"/><stop offset="1" stop-color="#1b111c"/>
+ </linearGradient>
+ <linearGradient id="top" x2="0" y2="1">
+  <stop stop-color="#130c19" stop-opacity=".7"/><stop offset=".35" stop-color="#220f20" stop-opacity="0"/><stop offset=".6" stop-color="#1f0c1b" stop-opacity="0"/><stop offset="1" stop-color="#200e19" stop-opacity=".37"/>
+ </linearGradient>
+ <linearGradient id="velvet">
+  <stop stop-color="#2a101c"/><stop offset=".48" stop-color="#671625"/><stop offset=".8" stop-color="#8f202a"/><stop offset="1" stop-color="#ab342d"/>
+ </linearGradient>
+ <linearGradient id="shade">
+  <stop stop-color="#200e1a" stop-opacity="0"/><stop offset=".46" stop-color="#280e21" stop-opacity="0"/><stop offset=".74" stop-color="#270f20" stop-opacity=".78"/><stop offset="1" stop-color="#210f1b" stop-opacity=".36"/>
+ </linearGradient>
+ <g id="flare" fill="#ffda7e"><path d="M0-15Q.8-1 9 0Q1 1 0 15Q-1 1-9 0Q-1-1 0-15Z"/></g>
+ <path id="ray" d="M0 0L-82-1250H82Z"/>
+ <g id="quarter"><use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(15)"/><use xlink:href="#ray" transform="rotate(30)"/><use xlink:href="#ray" transform="rotate(45)"/><use xlink:href="#ray" transform="rotate(60)"/><use xlink:href="#ray" transform="rotate(75)"/></g>
+ <g id="fan" fill="#ffb449" opacity=".073"><use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/><use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/></g>
+ <g id="wing" stroke-linejoin="round">
+  <path d="M-12-10H278Q204 205 70 336Q107 459 117 675Q61 689 55 670Q3 686-16 670Z" fill="#180d19" opacity=".48"/>
+  <path d="M-22-9H254Q187 210 60 327Q91 412 103 661Q79 682 50 650Q-8 684-20 663Z" fill="url(#velvet)" stroke="#220e1a" stroke-width="6"/>
+  <path d="M35 323Q165 128 157-20H94Q101 174 35 323M19 302Q44 91 23-10H-6Q23 77 19 302M6 337Q33 468 6 668L35 659Q36 482 6 337M48 354Q69 455 46 651Q67 675 77 657Q74 489 48 354" fill="#300e1b" opacity=".82"/>
+  <path d="M53 311Q183 159 210-5H236Q201 146 53 311M25 266Q59 127 49 40Q79 128 25 266M45 391Q80 552 50 621Q60 484 45 391M81 512L96 650L85 616Z" fill="#e24f32" opacity=".43"/>
+  <path d="M-24 304Q-5 323 63 324L70 338Q11 340-21 319Z" fill="#c77c36" stroke="#29111d" stroke-width="4"/>
+  <path d="M1 316Q20 324 61 327M36 327L42 334M20 324L25 331M52 328L58 334" fill="none" stroke="#fbb456" stroke-width="3"/>
+  <path d="M61 334Q83 366 68 390" fill="none" stroke="#2b101d" stroke-width="10"/>
+  <path d="M61 334Q83 366 68 390" fill="none" stroke="#da8837" stroke-width="4"/>
+  <path d="M60 387Q47 406 49 442L78 448Q84 414 72 388Z" fill="#ac5324" stroke="#27101e" stroke-width="4"/>
+  <circle cx="67" cy="388" r="11" fill="#e79737" stroke="#29111d" stroke-width="4"/><path d="M64 401L56 435M69 404L65 440M62 387Q64 383 69 383" fill="none" stroke="#ffc660" stroke-width="3"/>
+ </g>
+ <g id="drape">
+  <path d="M-14-50H710Q446 108 224 66Q85 49-20 6Z" fill="url(#velvet)" stroke="#210c17" stroke-width="8"/>
+  <path d="M-20 0Q325 153 710-52Q398 190-20 0M75-22Q269 89 577-29Q254 53 75-22" fill="#411021"/>
+  <path d="M-20 0Q356 168 711-53" fill="none" stroke="#ee9840" stroke-width="4"/>
+  <path d="M-20 8Q356 176 711-45" stroke="#ef9a34" stroke-width="6" fill="none" stroke-dasharray="2.5 4.5" opacity=".72"/>
+  <path d="M7-5Q183 76 350 57Q180 91 7-5M196-5Q329 50 512-1Q340 28 196-5M341 48Q455 41 629-12Q455 63 341 48" fill="#430f20" opacity=".88"/>
+  <path d="M168 48Q335 87 548 26Q365 97 168 48" fill="#ef5f39" opacity=".56"/>
+ </g>
+ <g id="floor">
+  <path fill="url(#boards)" d="M0 0H1400V240H0Z"/>
+  <path d="M0 0H1400M0 23Q750 19 1400 23M0 55H1400M0 96L1400 95M0 149H1400M0 219L1400 216M170 0L147 22M734 0L731 22M1060 0L1076 22M440 22L421 55M950 22L971 55M203 55L163 96M685 55V96M1185 55L1227 96M390 96L372 149M935 96L959 149M208 149L139 218M626 149L619 218M1161 149L1198 216" stroke="#170e1a" opacity=".44" stroke-width="2.8" fill="none"/>
+  <path d="M0 4H1400M33 26H600M806 26H1380M101 58H942M720 99H1300M72 99H686M502 153H965" stroke="#d37439" opacity=".17" stroke-width="2" fill="none"/>
+  <path d="M37 45Q152 38 210 42L354 43Q165 43 37 45M471 72Q517 69 564 71T675 71Q629 76 555 73M93 122Q238 120 321 125Q248 123 133 126M152 132L305 130L190 135M537 134Q629 125 756 129Q663 129 537 134M776 76L844 73L955 75M990 109Q1119 115 1199 106Q1126 119 990 109M84 187Q134 183 269 185Q187 195 84 187M301 180L432 184L586 178Q475 193 301 180M794 162L891 164L1047 160Q865 171 794 162" fill="#190c19" opacity=".34"/>
+  <path d="M109 73Q198 78 295 71M182 78L249 77M436 109Q535 104 663 110M347 198Q545 190 692 196M865 193Q1045 180 1198 188" fill="none" stroke="#ad5133" stroke-width="2" opacity=".18"/>
+ </g>
+ <radialGradient id="pool"><stop stop-color="#ffbc46" stop-opacity=".56"/><stop offset="1" stop-color="#ff9429" stop-opacity="0"/></radialGradient>
+</defs>
+<svg class="wide" width="100%" height="100%" viewBox="0 0 1400 800" preserveAspectRatio="none">
+ <rect width="1400" height="800" fill="#441626"/>
+ <rect width="1400" height="800" x="-308" fill="url(#warm)"/>
+ <use xlink:href="#fan" transform="translate(392 542) rotate(5)"/>
+ <use xlink:href="#floor" transform="translate(0 560)"/>
+ <ellipse cx="392" cy="593" rx="450" ry="88" fill="url(#pool)"/>
+ <path fill="url(#shade)" d="M0 0H1400V800H0Z"/>
+ <g opacity=".66"><use xlink:href="#flare" x="202" y="303"/><use xlink:href="#flare" x="620" y="391"/><use xlink:href="#flare" transform="translate(587 244) scale(.6)"/><use xlink:href="#flare" transform="translate(295 171) scale(.54)"/></g>
+ <use xlink:href="#wing" transform="scale(.71 1.02)"/>
+ <use xlink:href="#wing" transform="translate(1400) scale(-.84 1.02)"/>
+ <use xlink:href="#drape"/><use xlink:href="#drape" transform="translate(1400) scale(-1 1)"/>
+ <rect width="1400" height="800" fill="url(#top)"/>
+</svg>
+<svg class="tall" width="100%" height="100%" viewBox="0 0 420 880" preserveAspectRatio="none">
+ <rect width="420" height="880" fill="#251120"/>
+ <rect width="420" height="500" fill="url(#warm)"/>
+ <use xlink:href="#fan" transform="translate(210 402) scale(.75)"/>
+ <use xlink:href="#floor" transform="translate(0 422) scale(.3 1.92)"/>
+ <ellipse cx="210" cy="448" rx="187" ry="25" fill="url(#pool)"/>
+ <path d="M0 456H420V880H0Z" fill="#27111e" opacity=".68"/>
+ <use xlink:href="#wing" transform="translate(-13) scale(.46 .74)"/>
+ <use xlink:href="#wing" transform="translate(433) scale(-.46 .74)"/>
+ <use xlink:href="#drape" transform="scale(.3 1.24)"/><use xlink:href="#drape" transform="translate(420) scale(-.3 1.24)"/>
+ <g opacity=".75"><use xlink:href="#flare" transform="translate(89 255) scale(.61)"/><use xlink:href="#flare" transform="translate(329 301) scale(.53)"/><use xlink:href="#flare" transform="translate(275 207) scale(.35)"/></g>
+ <rect width="420" height="880" fill="url(#top)"/>
+</svg>
+</svg>

@@ -32,6 +32,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"HUSTLE","description":"Восемь костей против боссов ночного клуба. Собирай комбинации в HUSTLE прямо в браузере без скачивания. На Арене — до 8 игроков на одном устройстве.","url":"https://k4now.github.io/hustle-site/ru/","image":"https://k4now.github.io/hustle-site/art/hustle.jpg","isAccessibleForFree":true,"gamePlatform":"Web browser","genre":"Dice roguelike","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":8},"inLanguage":["en","ru","es","pt","de","fr"],"potentialAction":{"@type":"PlayAction","target":"https://k4now.github.io/hustle-site/game/index.html?lang=ru"}}</script>
   <!-- /search -->
   <link rel="icon" href="../art/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../art/poster.webp" as="image" fetchpriority="high">
   <script data-src="../art/">
     // Local file previews can use the CSS fonts but not a CORS preload.
     if(location.protocol!=='file:'){
@@ -43,10 +44,9 @@
       }
     }
   </script>
-  <link rel="preload" href="../art/poster.webp" as="image">
-  <link rel="stylesheet" href="../styles.css?v=aae3b4cb3aa5">
+  <link rel="stylesheet" href="../styles.css?v=5425b18a7554">
   <script defer src="../lib/three.js?v=22"></script>
-  <script defer src="../story.js?v=682302d4ca3b"></script>
+  <script defer src="../story.js?v=7b818b8b5377"></script>
 
 </head>
 <body>
@@ -66,7 +66,7 @@
   </svg>
   <main id="stage">
     <div id="scenery" aria-hidden="true">
-      <div aria-hidden="true" class="plate marquee"><img src="../art/poster.webp" alt="" fetchpriority="high">
+      <div aria-hidden="true" class="plate marquee"><img src="../art/poster.webp" width="1672" height="941" alt="" fetchpriority="high">
         <svg id="expression" viewBox="1080 200 280 230" aria-hidden="true" style="visibility:hidden">
           <defs>
             <linearGradient id="amber" x2=".22" y2="1">
@@ -102,6 +102,17 @@
       </div>
       <div id="gate" hidden><div><img fetchpriority="low" decoding="async" data-src="../art/film/a3.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a0.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a9.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a5.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a8.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a11.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a4.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a7.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a10.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a6.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a2.webp" alt=""><img fetchpriority="low" decoding="async" data-src="../art/film/a1.webp" alt=""></div></div>
       <div id="boom" hidden><svg viewBox="-128 -128 256 256" aria-hidden="true"></svg></div>
+      <div id="sunburst" hidden>
+        <svg viewBox="-150 -150 300 300">
+          <g id="marquee-rays">
+            <path fill="#fcb740" d="M37 0L146-5L146 7ZM38 11L114 25L111 36ZM33 19L124 63L116 76ZM29 26L84 71L79 77ZM18 32L72 111L60 118ZM8 36L31 103L23 106Z"/>
+            <path fill="#ffeabb" d="M68 10L126 15L123 20ZM54 23L108 43L105 48ZM48 55L88 91L84 96ZM26 69L48 132L42 134ZM8 66L16 116L12 117Z"/>
+          </g>
+          <use href="#marquee-rays" transform="rotate(90)"/>
+          <use href="#marquee-rays" transform="rotate(180)"/>
+          <use href="#marquee-rays" transform="rotate(270)"/>
+        </svg>
+      </div>
       <i id="light" hidden></i>
       <i id="black" hidden><img alt="" src="../art/logo.svg"></i>
     </div>
@@ -152,8 +163,8 @@
         <p>Каждой кости можно подобрать свой цвет и рисунок на гранях.</p>
         <button id="shuffle" class="action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6H5C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18H5Q7 18 9 15M14 9Q16 6 18 6H21M18 3L21 6L18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Случайные образы</button>
       </div>
-      <button class="fitting" aria-label="Сменить вид левой кости" hidden><span></span></button>
-      <button class="fitting" aria-label="Сменить вид правой кости" hidden><span></span></button>
+      <button class="fitting" id="dress-left" aria-label="Сменить вид левой кости" aria-labelledby="look-left dress-left" hidden><span id="look-left"></span></button>
+      <button class="fitting" id="dress-right" aria-label="Сменить вид правой кости" aria-labelledby="look-right dress-right" hidden><span id="look-right"></span></button>
     </section>
     <section class="scene arena" aria-labelledby="ring-title" inert>
       <canvas class="arena-art" width="1" height="1" aria-hidden="true"></canvas>

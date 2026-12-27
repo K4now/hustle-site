@@ -1,0 +1,30 @@
+name: Check HUSTLE site
+
+'on':
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3,15 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['pages build and deployment', 'pages-build-deployment']
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate files before publication
+        if: github.event_name == 'push'
+        run: python3 .github/scripts/check-site.py
+      - name: Check published pages and assets
+        if: github.event_name != 'push'
+        run: python3 -u .github/scripts/check-site.py --live

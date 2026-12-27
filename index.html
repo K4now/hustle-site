@@ -4,14 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091718">
-  <title>HUSTLE — A dice roguelike. Play free</title>
-  <meta name="description" content="HUSTLE is a free dice roguelike. Performers bring special skills to the table, bosses change the rules, and up to eight players can compete in the Arena.">
+  <!-- search -->
+  <title>HUSTLE — Play a dice roguelike for free in your browser</title>
+  <meta name="description" content="Roll eight dice, build combos and take on nightclub bosses in HUSTLE. No download needed. Up to 8 players can battle in the Arena on one device.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1,max-snippet:-1">
+  <link rel="canonical" href="https://k4now.github.io/hustle-site/">
+  <link rel="alternate" hreflang="en" href="https://k4now.github.io/hustle-site/en/">
+  <link rel="alternate" hreflang="ru" href="https://k4now.github.io/hustle-site/ru/">
+  <link rel="alternate" hreflang="es" href="https://k4now.github.io/hustle-site/es/">
+  <link rel="alternate" hreflang="pt" href="https://k4now.github.io/hustle-site/pt/">
+  <link rel="alternate" hreflang="de" href="https://k4now.github.io/hustle-site/de/">
+  <link rel="alternate" hreflang="fr" href="https://k4now.github.io/hustle-site/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://k4now.github.io/hustle-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HUSTLE">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://k4now.github.io/hustle-site/">
+  <meta property="og:title" content="HUSTLE — Play a dice roguelike for free in your browser">
+  <meta property="og:description" content="Roll eight dice, build combos and take on nightclub bosses in HUSTLE. No download needed. Up to 8 players can battle in the Arena on one device.">
+  <meta property="og:image" content="https://k4now.github.io/hustle-site/art/hustle.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HUSTLE — Play a dice roguelike for free in your browser">
+  <meta name="twitter:description" content="Roll eight dice, build combos and take on nightclub bosses in HUSTLE. No download needed. Up to 8 players can battle in the Arena on one device.">
+  <meta name="twitter:image" content="https://k4now.github.io/hustle-site/art/hustle.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"HUSTLE","description":"Roll eight dice, build combos and take on nightclub bosses in HUSTLE. No download needed. Up to 8 players can battle in the Arena on one device.","url":"https://k4now.github.io/hustle-site/","image":"https://k4now.github.io/hustle-site/art/hustle.jpg","isAccessibleForFree":true,"gamePlatform":"Web browser","genre":"Dice roguelike","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":8},"inLanguage":["en","ru","es","pt","de","fr"],"potentialAction":{"@type":"PlayAction","target":"https://k4now.github.io/hustle-site/game/index.html"}}</script>
+  <!-- /search -->
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
   <link rel="preload" href="art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/poster.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=25">
   <script defer src="lib/three.js?v=22"></script>
-  <script defer src="story.js?v=24"></script>
+  <script defer src="story.js?v=25"></script>
 
 </head>
 <body>
@@ -75,48 +100,48 @@
     <section class="scene opening" aria-label="HUSTLE">
       <div class="keyart copy">
         <h1><img src="art/logo.svg" alt="HUSTLE"></h1>
-        <p>A dice roguelike set in a 1930s cartoon. The bosses bend the rules. Your dice have tricks of their own.</p>
+        <p>You’ve got eight dice to beat the whole club.</p>
         <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Play for free</span></a>
       </div>
-      <button id="tip"><span>Roll the dice</span><svg aria-hidden="true" viewBox="0 0 46 58"><path d="M5 3C6 24 28 20 34 51M22 42L34 52 41 38"/></svg></button>
+      <button id="tip"><span data-source="Roll the dice">Roll the dice</span><svg aria-hidden="true" viewBox="0 0 46 58"><path d="M5 3C6 24 28 20 34 51M22 42L34 52 41 38"/></svg></button>
     </section>
     <section class="lobby" aria-labelledby="invitation" inert>
       <div class="lobby-copy copy">
         <h2 id="invitation">Eight dice<br>on the table</h2>
-        <p>A pair earns points. Holding it and rerolling the other dice can turn it into three of a kind.</p>
-        <button id="throw" class="action"><span>Take your first turn</span><svg><use href="#next"/></svg></button>
+        <p>A pair is worth 40 points. Play it now or hold it and try for three of a kind worth 100?</p>
+        <button id="throw" class="action"><span data-source="Take your first turn">Take your first turn</span><svg><use href="#next"/></svg></button>
       </div>
     </section>
     <section class="scene lesson" aria-labelledby="how" inert>
       <div class="centerhead copy">
         <h2 id="how">Three fours</h2>
-        <p id="prompt" aria-live="polite">Three fours make a triple worth 100 points.</p>
+        <p id="prompt" aria-live="polite">Three matching dice score 100 points.</p>
       </div>
       <div id="tray" role="group" aria-label="First roll"></div>
       <div class="result copy">
-        <button id="submit" class="action" disabled>Score</button>
+        <button id="submit" data-source="Score" class="action" disabled>Score</button>
         <button id="redraw" class="action" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 2v8h-8l3.6-3.6A7.3 7.3 0 0 0 5 11H2a10.3 10.3 0 0 1 16.7-6.7ZM3 22v-8h8l-3.6 3.6A7.3 7.3 0 0 0 19 13h3a10.3 10.3 0 0 1-16.7 6.7Z"/></svg>Find a pair</button>
       </div>
     </section>
     <section class="scene cast" aria-labelledby="who" inert>
       <div class="centerhead copy">
         <h2 id="who">Dice on stage</h2>
-        <p>A performer takes the place of a regular die. Each one has a signature trick.</p>
+        <p>At auditions, swap a regular die for a performer. Each has a trick of their own.</p>
       </div>
-      <div id="wheel" role="group" aria-label="Performers"></div>
+      <div id="wheel" data-source-label="Performers" role="group" aria-label="Performers"></div>
       <div class="cast-note copy">
         <div class="controls">
           <button class="arrow prev" aria-label="Previous performer"><svg><use href="#next"/></svg></button>
-          <h3 aria-live="polite"></h3>
+          <h3 aria-live="polite">Magician</h3>
           <button class="arrow next" aria-label="Next performer"><svg><use href="#next"/></svg></button>
         </div>
-        <p></p>
+        <p>On a reroll, copies the value of the die on the right.</p>
       </div>
     </section>
     <section class="scene shop" aria-labelledby="wardrobe" inert>
       <div class="copy shop-copy">
         <h2 id="wardrobe">Wardrobe</h2>
-        <p>Eight looks, from Footlights to All-in. Each has its own emblem on the 1.</p>
+        <p>Pick a color and a pattern for each die.</p>
         <button id="shuffle" class="action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6H5C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18H5Q7 18 9 15M14 9Q16 6 18 6H21M18 3L21 6L18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle looks</button>
       </div>
       <button class="fitting" aria-label="Change the look of the left die" hidden><span></span></button>
@@ -127,7 +152,7 @@
       <button id="rival" tabindex="-1" aria-label="Punch the cactus"></button>
       <div class="arena-copy copy">
         <h2 id="ring-title">Dice Arena</h2>
-        <p>A triple shields the middle die. Up to eight players can battle friends or bots on one device.</p>
+        <p>Your dice fight for you. Play with friends or against bots, up to eight players on one device.</p>
       </div>
       <div class="arena-actions copy">
         <button id="punch" class="action"><img src="art/arena/glove.svg" alt=""><span>Attack</span></button>
@@ -138,8 +163,8 @@
     <section class="scene bosses" aria-label="Club bosses" inert>
       <button id="medal" aria-label="Show next boss"></button>
       <div class="boss-note copy">
-        <h3 aria-live="polite"></h3>
-        <p></p>
+        <h3 aria-live="polite">Pincers</h3>
+        <p>The claws keep dice #1 and #8 out of the same hand.</p>
         <div class="controls">
           <button class="arrow prev" aria-label="Previous boss"><svg><use href="#next"/></svg></button>
 
@@ -151,7 +176,7 @@
     <section class="scene ending" aria-labelledby="end" inert>
       <div class="last-copy copy">
         <h2 id="end">24 tables</h2>
-        <p>A boss sits at every third table.<br>Can your troupe beat the whole club?</p>
+        <p>Every third table has a boss who plays by their own rules.</p>
         <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Play for free</span></a>
       </div>
     </section>
@@ -165,7 +190,7 @@
     <header>
       <button id="menuToggle" aria-controls="program" aria-expanded="false"><i></i>Program</button>
       <button id="home" aria-label="Back to top"><img src="art/logo.svg" alt="HUSTLE"></button>
-      <a class="action small" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg>Play</a>
+      <a class="action small" data-source="Play" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg>Play</a>
     </header>
     <button class="step cue" id="step"><span><svg viewBox="0 0 58 68" aria-hidden="true"><use href="#glove"/></svg></span><b>Scroll down</b></button>
     <nav id="chapters" aria-label="Chapters"></nav>
@@ -179,6 +204,28 @@
     </dialog>
   </main>
   <div id="track" aria-hidden="true"></div>
-  <noscript><style>#track,#step,#sound,header,.spin-die,.scene:not(.opening){display:none}</style></noscript>
+  <noscript>
+    <style>
+      html,body{overflow:auto;height:auto}
+      #stage,#track{display:none}
+      .plain{margin:auto;max-width:42rem;padding:1.5rem;color:var(--ivory)}
+      .plain img{max-width:100%;height:auto}
+      .plain nav{display:flex;gap:1rem;flex-wrap:wrap}
+      .plain a{color:var(--gold);text-decoration:underline}
+      .plain p{margin:1rem 0}
+    </style>
+    <article class="plain">
+      <img src="art/hustle.jpg" alt="HUSTLE" width="1200" height="630">
+      <p>You’ve got eight dice to beat the whole club.</p>
+      <a href="./game/index.html">Play for free</a>
+      <p>A pair is worth 40 points. Play it now or hold it and try for three of a kind worth 100?</p>
+      <p>At auditions, swap a regular die for a performer. Each has a trick of their own.</p>
+      <p>Your dice fight for you. Play with friends or against bots, up to eight players on one device.</p>
+      <nav aria-label="Language">
+        <a lang="en" href="en/">English</a><a lang="ru" href="ru/">Русский</a><a lang="es" href="es/">Español</a>
+        <a lang="pt" href="pt/">Português</a><a lang="de" href="de/">Deutsch</a><a lang="fr" href="fr/">Français</a>
+      </nav>
+    </article>
+  </noscript>
 </body>
 </html>

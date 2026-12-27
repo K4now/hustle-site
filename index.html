@@ -9,9 +9,9 @@
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
   <link rel="preload" href="art/onest.woff2?v=19" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/poster.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
   <script defer src="lib/three.js"></script>
-  <script defer src="story.js?v=19"></script>
+  <script defer src="story.js?v=20"></script>
 
 </head>
 <body>
@@ -32,23 +32,23 @@
   <main id="stage">
     <div id="scenery" aria-hidden="true">
       <div aria-hidden="true" class="plate marquee"><img src="art/poster.webp" alt="" fetchpriority="high">
-        <svg id="expression" viewBox="0 0 1672 941" aria-hidden="true">
+        <svg id="expression" viewBox="1080 200 280 230" aria-hidden="true" style="visibility:hidden">
           <defs>
             <linearGradient id="amber" x2=".22" y2="1">
-              <stop stop-color="#f99710"/><stop offset="1" stop-color="#ffae1c"/>
+              <stop stop-color="#f8940f"/><stop offset=".65" stop-color="#ffa51e"/><stop offset="1" stop-color="#fba11a"/>
             </linearGradient>
-            <clipPath id="sockets"><path id="gaze" d="M1103 291C1131 300 1177 332 1211 333C1229 368 1227 416 1205 415C1144 412 1067 325 1103 291ZM1294 391C1246 373 1251 215 1299 212C1346 208 1366 339 1322 394Q1308 390 1294 391Z"/></clipPath>
-            <g id="pupil" fill="#21151a">
+            <clipPath id="sockets"><path id="lids"/></clipPath>
+            <g id="pupil" fill="#201413">
               <path d="M-14 3C-15 44 14 48 14 0C14-42-9-47-14-10L-6-4Z"/>
               <ellipse cx="-5.5" cy="-15" rx="2.4" ry="5.1" fill="#ffdb88"/>
             </g>
           </defs>
-          <use href="#gaze" stroke="#1b1115" stroke-width="4" fill="url(#amber)"/>
-          <g clip-path="url(#sockets)">
-            <g id="pupils"><use href="#pupil" transform="translate(1179 363) rotate(-17)"/><use href="#pupil" transform="translate(1287 345) rotate(-10)"/></g>
-            <path id="lids" fill="#21161a" d="M1077 250H1234V335C1189 354 1115 293 1077 294ZM1247 177H1360V215Q1306 181 1247 224Z"/>
+          <path id="gaze" fill="#1e1513" stroke="#1e1513" stroke-width="8" stroke-linejoin="round" d="M1093 313C1093 303 1096 296 1103 291C1131 300 1180 334 1211 333C1219 348 1223 367 1223 383C1223 404 1217 415 1206 415C1167 414 1122 379 1106 352C1098 339 1093 327 1093 313ZM1260 301C1260 268 1268 239 1280 224C1292 209 1307 209 1320 224C1336 239 1347 269 1347 307C1347 344 1337 377 1322 394C1313 392 1301 393 1294 391C1274 385 1260 344 1260 301Z"/>
+          <g id="eyeFill" clip-path="url(#sockets)">
+            <rect x="1080" y="200" width="280" height="230" fill="url(#amber)"/>
+            <g id="pupils"><use href="#pupil" transform="translate(1183 369) rotate(-17)"/><use href="#pupil" transform="translate(1287 345) rotate(-10)"/></g>
           </g>
-          <path id="squint" d="M1107 332Q1158 336 1206 383Q1155 355 1107 332M1275 348Q1297 329 1338 322Q1306 336 1275 348" fill="#ffe2a2" opacity="0"/>
+          <path id="squint" fill="#ffcd8e" d="M1096 355C1123 329 1189 343 1217 378Q1151 330 1096 355ZM1266 347C1282 316 1323 308 1345 330Q1308 311 1266 347Z" opacity="0"/>
         </svg>
         <i class="beam"></i></div>
       <div aria-hidden="true" class="plate club" hidden><img decoding="async" data-src="art/footlights14.webp" alt=""></div>
@@ -72,7 +72,7 @@
         <p>Бросай кости, нанимай артистов и&nbsp;обыграй боссов ночного клуба.</p>
         <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Играть бесплатно</span></a>
       </div>
-      <button id="tip">Брось кости<svg viewBox="0 0 94 58"><path d="M3 4Q16 54 86 43M67 28l21 14-18 12"/></svg></button>
+      <button id="tip"><span>Брось кости</span><svg aria-hidden="true" viewBox="0 0 46 58"><path d="M5 3C6 24 28 20 34 51M22 42L34 52 41 38"/></svg></button>
     </section>
     <section class="lobby" aria-labelledby="invitation" inert>
       <div class="lobby-copy copy">
@@ -116,7 +116,7 @@
       </div>
       <div class="arena-actions copy">
         <button id="punch" class="action"><img src="art/arena/glove.svg" alt=""><span>Атаковать</span></button>
-        <button id="manual" aria-haspopup="dialog">Как играть<svg><use href="#next"/></svg></button>
+        <button id="manual" hidden aria-haspopup="dialog">Как играть<svg><use href="#next"/></svg></button>
       </div>
       <span class="fight-call" role="status"></span>
     </section>
@@ -129,7 +129,7 @@
           <button class="arrow prev" aria-label="Предыдущий босс"><svg><use href="#next"/></svg></button>
 
           <button class="arrow next" aria-label="Следующий босс"><svg><use href="#next"/></svg></button>
-          <button id="replay" aria-label="Повторить выход босса"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg>Повторить</button>
+          <button id="replay" hidden aria-label="Повторить выход босса"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg>Повторить</button>
         </div>
       </div>
     </section>

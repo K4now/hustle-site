@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -94,41 +94,123 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <style>canvas,body,html{touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}</style>
 	<meta name="theme-color" content="#161322">
-<meta name="description" content="HUSTLE — игра в кости. Собери труппу из восьми костей и пройди восемь анте. На каждом босс меняет правила.">
+<meta name="description" content="HUSTLE — a dice game. Recruit a troupe of eight dice and play through eight antes. Each boss changes the rules.">
 <style>
 body,#status {background:#161322}
 #status-splash {display:none}
 #status:before {content:"";width:min(30vw,28vh,12rem);aspect-ratio:1;background:url(index.icon.png) center/contain no-repeat}
-#status-progress {position:static;order:1;margin:1.6rem auto 0;width:min(17rem,74vw);height:1rem;border:.17rem solid #423549;border-radius:20px;overflow:hidden;background:#272338;appearance:none;-webkit-appearance:none}
+#status-label {margin-top:1.2rem;font:600 1rem/1.3 system-ui,sans-serif;color:#fff4d8}
+#status-progress {position:static;order:1;margin:.75rem auto 0;width:min(17rem,74vw);height:1rem;border:.17rem solid #423549;border-radius:20px;overflow:hidden;background:#272338;appearance:none;-webkit-appearance:none}
+#status-notice {margin-top:1rem}
+noscript {position:fixed;inset:0;overflow:auto;padding:1rem;padding-top:max(1rem,50vh - 9rem);background:#161322;text-align:center;font:1rem/1.4 system-ui,sans-serif;touch-action:pan-y}
 progress::-webkit-progress-bar {background:#272338}
 progress::-webkit-progress-value {background:#ffc329}
 progress::-moz-progress-bar {background:#ffc329}
 </style></head>
 	<body>
-		<canvas id="canvas" aria-label="HUSTLE — игра в кости">
-			Для игры нужен браузер с поддержкой WebGL 2.
+		<canvas id="canvas" aria-label="HUSTLE — a dice game">
+			You need a browser that supports WebGL 2 to play.
 		</canvas>
 
 		<noscript>
-			Включите JavaScript, чтобы начать игру.
+			<p lang="en">Enable JavaScript to play.</p>
+			<p lang="ru">Включите JavaScript, чтобы начать игру.</p>
+			<p lang="es">Activa JavaScript para jugar.</p>
+			<p lang="pt">Ative o JavaScript para jogar.</p>
+			<p lang="de">Aktiviere JavaScript, um zu spielen.</p>
+			<p lang="fr">Activez JavaScript pour jouer.</p>
 		</noscript>
 
 		<div id="status">
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<label id="status-label" for="status-progress"></label>
 			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+			<div id="status-notice" role="alert"></div>
 		</div>
 
 		<script src="index.js?v=119e1a443281bf87cc0c"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":47313844,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
+const loaderText = {
+	ru: {
+		title: 'HUSTLE — игра в кости',
+		description: 'Собери труппу из восьми костей и пройди восемь анте. На каждом босс меняет правила.',
+		loading: 'Загрузка игры…',
+		webgl: 'Для игры нужен браузер с поддержкой WebGL 2.',
+		unsupported: 'Обнови браузер или открой игру в другом браузере.',
+		error: 'Не удалось загрузить игру. Обнови страницу и попробуй снова.'
+	},
+	en: {
+		title: 'HUSTLE — a dice game',
+		description: 'Recruit a troupe of eight dice and play through eight antes. Each boss changes the rules.',
+		loading: 'Loading game…',
+		webgl: 'You need a browser that supports WebGL 2 to play.',
+		unsupported: 'Update your browser or open the game in another browser.',
+		error: 'The game couldn’t load. Reload the page and try again.'
+	},
+	es: {
+		title: 'HUSTLE — juego de dados',
+		description: 'Reúne una compañía de ocho dados y supera ocho antes. Cada jefe cambia las reglas.',
+		loading: 'Cargando el juego…',
+		webgl: 'Para jugar necesitas un navegador compatible con WebGL 2.',
+		unsupported: 'Actualiza tu navegador o abre el juego en otro navegador.',
+		error: 'No se pudo cargar el juego. Recarga la página e inténtalo de nuevo.'
+	},
+	pt: {
+		title: 'HUSTLE — jogo de dados',
+		description: 'Monte uma trupe de oito dados e supere oito antes. Cada chefe muda as regras.',
+		loading: 'Carregando o jogo…',
+		webgl: 'Para jogar, use um navegador compatível com WebGL 2.',
+		unsupported: 'Atualize o navegador ou abra o jogo em outro navegador.',
+		error: 'Não foi possível carregar o jogo. Recarregue a página e tente novamente.'
+	},
+	de: {
+		title: 'HUSTLE — ein Würfelspiel',
+		description: 'Stelle eine Truppe aus acht Würfeln zusammen und meistere acht Antes. Jeder Boss ändert die Regeln.',
+		loading: 'Spiel wird geladen…',
+		webgl: 'Zum Spielen brauchst du einen Browser, der WebGL 2 unterstützt.',
+		unsupported: 'Aktualisiere deinen Browser oder öffne das Spiel in einem anderen Browser.',
+		error: 'Das Spiel konnte nicht geladen werden. Lade die Seite neu und versuche es noch einmal.'
+	},
+	fr: {
+		title: 'HUSTLE — jeu de dés',
+		description: 'Forme une troupe de huit dés et franchis huit antes. Chaque boss change les règles.',
+		loading: 'Chargement du jeu…',
+		webgl: 'Pour jouer, utilise un navigateur compatible avec WebGL 2.',
+		unsupported: 'Mets ton navigateur à jour ou ouvre le jeu dans un autre navigateur.',
+		error: 'Impossible de charger le jeu. Recharge la page et réessaie.'
+	}
+};
+
+// Godot uses this locale in Auto mode. A manual choice in the game still wins.
+function gameLocale() {
+	let tag = new URLSearchParams(location.search).get('lang');
+	if (!tag) {
+		try { tag = localStorage.getItem('hustle-lang'); } catch (_) {}
+	}
+	const candidates = tag ? [tag] : [...(navigator.languages || []), navigator.language];
+	for (const candidate of candidates) {
+		const code = (candidate || '').trim().toLowerCase().split(/[-_]/, 1)[0];
+		if (Object.prototype.hasOwnProperty.call(loaderText, code)) return code;
+	}
+	return 'en';
+}
+GODOT_CONFIG.locale = gameLocale();
+document.documentElement.lang = GODOT_CONFIG.locale;
+const text = loaderText[GODOT_CONFIG.locale];
+document.querySelector('meta[name="description"]').content = text.title + '. ' + text.description;
+const canvas = document.getElementById('canvas');
+canvas.setAttribute('aria-label', text.title);
+canvas.textContent = text.webgl;
+const engine = typeof Engine === 'function' ? new Engine(GODOT_CONFIG) : null;
 
 (function () {
 	const statusOverlay = document.getElementById('status');
+	const statusLabel = document.getElementById('status-label');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	statusLabel.textContent = text.loading;
 
 	let initializing = true;
 	let statusMode = '';
@@ -143,6 +225,7 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
+		statusLabel.hidden = mode !== 'progress';
 		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
@@ -159,19 +242,17 @@ const engine = new Engine(GODOT_CONFIG);
 		});
 	}
 
-	function displayFailureNotice(err) {
+	function displayFailureNotice(err, message = text.error) {
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
+		setStatusNotice(message);
 		setStatusMode('notice');
 		initializing = false;
 	}
 
+	if (!engine) {
+		displayFailureNotice('Godot engine unavailable');
+		return;
+	}
 	const missing = Engine.getMissingFeatures({
 		threads: GODOT_THREADS_ENABLED,
 	});
@@ -203,9 +284,8 @@ const engine = new Engine(GODOT_CONFIG);
 				console.error('Error while registering service worker:', err);
 			});
 		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			const webgl = missing.some(feature => feature.startsWith('WebGL'));
+			displayFailureNotice(missing.join('\n'), webgl ? text.webgl : text.unsupported);
 		}
 	} else {
 		setStatusMode('progress');

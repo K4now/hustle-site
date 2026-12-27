@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091718">
-  <title>HUSTLE — рогалик на костях. Играть бесплатно</title>
-  <meta name="description" content="Нанимай артистов, собирай комбинации и обыграй боссов клуба HUSTLE. Собери отряд для Арены костей и играй с друзьями в браузере.">
+  <title>HUSTLE — A dice roguelike. Play free</title>
+  <meta name="description" content="HUSTLE is a free dice roguelike. Performers bring special skills to the table, bosses change the rules, and up to eight players can compete in the Arena.">
   <link rel="icon" href="art/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="art/onest.woff2?v=19" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/onest.woff2?v=22" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/poster.webp" as="image">
-  <link rel="stylesheet" href="styles.css?v=20">
-  <script defer src="lib/three.js"></script>
-  <script defer src="story.js?v=20"></script>
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script defer src="lib/three.js?v=22"></script>
+  <script defer src="story.js?v=22"></script>
 
 </head>
 <body>
@@ -54,11 +54,17 @@
       <div aria-hidden="true" class="plate club" hidden><img decoding="async" data-src="art/footlights14.webp" alt=""></div>
       <div aria-hidden="true" class="plate cloth" hidden><img fetchpriority="low" decoding="async" data-src="art/bank.webp" alt=""></div>
       <div aria-hidden="true" class="plate projector" hidden><img fetchpriority="low" decoding="async" data-src="art/backstage.webp" alt=""></div>
+      <div aria-hidden="true" class="plate boutique" hidden><img fetchpriority="low" decoding="async" data-src="art/wardrobe.webp" alt=""></div>
       <div aria-hidden="true" class="plate ring" hidden>
-        <img fetchpriority="low" decoding="async" data-src="art/arena/ringside.webp" alt="">
+        <img fetchpriority="low" decoding="async" data-src="art/arena/ringside.webp?v=22" alt="">
       </div>
-      <div aria-hidden="true" class="plate screening" hidden><div class="film"><img decoding="async" id="still" alt=""><video muted playsinline preload="none" src="art/entrances/b44.mp4"></video></div></div>
-      <div aria-hidden="true" class="plate dawn" hidden><img fetchpriority="low" decoding="async" data-src="art/duel12.webp" alt=""></div>
+      <div aria-hidden="true" class="plate screening" hidden><div class="film"><img decoding="async" id="still" alt=""><video muted playsinline preload="none"></video></div></div>
+      <div aria-hidden="true" class="plate dawn" hidden>
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" data-srcset="art/finale-square.webp">
+          <img fetchpriority="low" decoding="async" data-src="art/duel12.webp?v=22" alt="">
+        </picture>
+      </div>
       <img hidden id="curtain" data-src="art/curtain.webp" alt="">
       <div id="velvet" hidden><i></i><i></i></div>
       <div id="gate" hidden><div><img fetchpriority="low" decoding="async" data-src="art/film/a3.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a0.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a9.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a5.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a8.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a11.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a4.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a7.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a10.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a6.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a2.webp" alt=""><img fetchpriority="low" decoding="async" data-src="art/film/a1.webp" alt=""></div></div>
@@ -69,75 +75,84 @@
     <section class="scene opening" aria-label="HUSTLE">
       <div class="keyart copy">
         <h1><img src="art/logo.svg" alt="HUSTLE"></h1>
-        <p>Бросай кости, нанимай артистов и&nbsp;обыграй боссов ночного клуба.</p>
-        <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Играть бесплатно</span></a>
+        <p>A dice roguelike where your troupe takes on the bosses of a nightclub.</p>
+        <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Play for free</span></a>
       </div>
-      <button id="tip"><span>Брось кости</span><svg aria-hidden="true" viewBox="0 0 46 58"><path d="M5 3C6 24 28 20 34 51M22 42L34 52 41 38"/></svg></button>
+      <button id="tip"><span>Roll the dice</span><svg aria-hidden="true" viewBox="0 0 46 58"><path d="M5 3C6 24 28 20 34 51M22 42L34 52 41 38"/></svg></button>
     </section>
     <section class="lobby" aria-labelledby="invitation" inert>
       <div class="lobby-copy copy">
-        <h2 id="invitation">Восемь костей<br>на столе</h2>
-        <p>Собирай одинаковые числа, чтобы набрать очки. Нужные кости оставь, а&nbsp;остальные можешь перебросить.</p>
-        <button id="throw" class="action"><span>Сделать первый ход</span><svg><use href="#next"/></svg></button>
+        <h2 id="invitation">Eight dice<br>on the table</h2>
+        <p>Matching dice score points. You can keep a pair and reroll the rest for a triple.</p>
+        <button id="throw" class="action"><span>Take your first turn</span><svg><use href="#next"/></svg></button>
       </div>
     </section>
     <section class="scene lesson" aria-labelledby="how" inert>
       <div class="centerhead copy">
-        <h2 id="how">Три четвёрки</h2>
-        <p id="prompt" aria-live="polite">Выбери три кости с четырьмя точками. За&nbsp;тройку получишь 100 очков.</p>
+        <h2 id="how">Three fours</h2>
+        <p id="prompt" aria-live="polite">Three matching dice make a triple worth 100 points.</p>
       </div>
-      <div id="tray" role="group" aria-label="Первый бросок"></div>
+      <div id="tray" role="group" aria-label="First roll"></div>
       <div class="result copy">
-        <button id="submit" class="action" disabled>Сыграть</button>
-        <button id="redraw" class="action" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 2v8h-8l3.6-3.6A7.3 7.3 0 0 0 5 11H2a10.3 10.3 0 0 1 16.7-6.7ZM3 22v-8h8l-3.6 3.6A7.3 7.3 0 0 0 19 13h3a10.3 10.3 0 0 1-16.7 6.7Z"/></svg>Искать пару</button>
+        <button id="submit" class="action" disabled>Score</button>
+        <button id="redraw" class="action" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 2v8h-8l3.6-3.6A7.3 7.3 0 0 0 5 11H2a10.3 10.3 0 0 1 16.7-6.7ZM3 22v-8h8l-3.6 3.6A7.3 7.3 0 0 0 19 13h3a10.3 10.3 0 0 1-16.7 6.7Z"/></svg>Find a pair</button>
       </div>
     </section>
     <section class="scene cast" aria-labelledby="who" inert>
       <div class="centerhead copy">
-        <h2 id="who">Нанимай артистов</h2>
-        <p>Замени обычную кость артистом. У каждого свой трюк.</p>
+        <h2 id="who">Dice on stage</h2>
+        <p>Each performer takes the place of a regular die and brings a special trick.</p>
       </div>
-      <div id="wheel" role="group" aria-label="Артисты"></div>
+      <div id="wheel" role="group" aria-label="Performers"></div>
       <div class="cast-note copy">
         <div class="controls">
-          <button class="arrow prev" aria-label="Предыдущий артист"><svg><use href="#next"/></svg></button>
+          <button class="arrow prev" aria-label="Previous performer"><svg><use href="#next"/></svg></button>
           <h3 aria-live="polite"></h3>
-          <button class="arrow next" aria-label="Следующий артист"><svg><use href="#next"/></svg></button>
+          <button class="arrow next" aria-label="Next performer"><svg><use href="#next"/></svg></button>
         </div>
         <p></p>
       </div>
     </section>
+    <section class="scene shop" aria-labelledby="wardrobe" inert>
+      <div class="copy shop-copy">
+        <h2 id="wardrobe">Wardrobe</h2>
+        <p>The dice come in eight looks, each with its own colors and markings on the faces.</p>
+        <button id="shuffle" class="action"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6H5C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18H5Q7 18 9 15M14 9Q16 6 18 6H21M18 3L21 6L18 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle looks</button>
+      </div>
+      <button class="fitting" aria-label="Change the look of the left die" hidden><span></span></button>
+      <button class="fitting" aria-label="Change the look of the right die" hidden><span></span></button>
+    </section>
     <section class="scene arena" aria-labelledby="ring-title" inert>
       <canvas class="arena-art" aria-hidden="true"></canvas>
-      <button id="rival" tabindex="-1" aria-label="Ударить кактуса"></button>
+      <button id="rival" tabindex="-1" aria-label="Punch the cactus"></button>
       <div class="arena-copy copy">
-        <h2 id="ring-title">Арена костей</h2>
-        <p>Собери отряд и&nbsp;выходи на&nbsp;бой. Играй с&nbsp;ботами или друзьями на&nbsp;одном устройстве&nbsp;— до&nbsp;восьми игроков.</p>
+        <h2 id="ring-title">Dice Arena</h2>
+        <p>Teams of dice fight in the ring. Up to eight players can face friends or bots on one device.</p>
       </div>
       <div class="arena-actions copy">
-        <button id="punch" class="action"><img src="art/arena/glove.svg" alt=""><span>Атаковать</span></button>
-        <button id="manual" hidden aria-haspopup="dialog">Как играть<svg><use href="#next"/></svg></button>
+        <button id="punch" class="action"><img src="art/arena/glove.svg" alt=""><span>Attack</span></button>
+        <button id="manual" hidden aria-haspopup="dialog">How to play<svg><use href="#next"/></svg></button>
       </div>
       <span class="fight-call" role="status"></span>
     </section>
-    <section class="scene bosses" aria-label="Хозяева клуба" inert>
-      <button id="medal" aria-label="Показать следующего босса"></button>
+    <section class="scene bosses" aria-label="Club bosses" inert>
+      <button id="medal" aria-label="Show next boss"></button>
       <div class="boss-note copy">
         <h3 aria-live="polite"></h3>
         <p></p>
         <div class="controls">
-          <button class="arrow prev" aria-label="Предыдущий босс"><svg><use href="#next"/></svg></button>
+          <button class="arrow prev" aria-label="Previous boss"><svg><use href="#next"/></svg></button>
 
-          <button class="arrow next" aria-label="Следующий босс"><svg><use href="#next"/></svg></button>
-          <button id="replay" hidden aria-label="Повторить выход босса"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg>Повторить</button>
+          <button class="arrow next" aria-label="Next boss"><svg><use href="#next"/></svg></button>
+          <button id="replay" hidden aria-label="Replay boss entrance"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 3v7h7"/></svg>Replay</button>
         </div>
       </div>
     </section>
     <section class="scene ending" aria-labelledby="end" inert>
       <div class="last-copy copy">
-        <h2 id="end">Твой выход!</h2>
-        <p>Каждый третий стол охраняет босс.<br>Сможешь пройти весь клуб?</p>
-        <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Играть бесплатно</span></a>
+        <h2 id="end">24 tables</h2>
+        <p>A boss guards every third table.<br>Each boss changes the rules.</p>
+        <a class="action big" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg><span>Play for free</span></a>
       </div>
     </section>
     <div id="shade" aria-hidden="true"></div>
@@ -148,19 +163,19 @@
     <div id="dust" aria-hidden="true"></div>
     <div class="paper" aria-hidden="true"></div>
     <header>
-      <button id="menuToggle" aria-controls="program" aria-expanded="false"><i></i>Программа</button>
-      <button id="home" aria-label="В начало"><img src="art/logo.svg" alt="HUSTLE"></button>
-      <a class="action small" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg>Играть</a>
+      <button id="menuToggle" aria-controls="program" aria-expanded="false"><i></i>Program</button>
+      <button id="home" aria-label="Back to top"><img src="art/logo.svg" alt="HUSTLE"></button>
+      <a class="action small" href="./game/index.html"><svg aria-hidden="true"><use href="#play"/></svg>Play</a>
     </header>
-    <button class="step cue" id="step"><span><svg viewBox="0 0 58 68" aria-hidden="true"><use href="#glove"/></svg></span><b>Листай вниз</b></button>
-    <nav id="chapters" aria-label="Разделы"></nav>
-    <button id="sound" aria-label="Звуковые эффекты" aria-pressed="false" title="Включить звук">
+    <button class="step cue" id="step"><span><svg viewBox="0 0 58 68" aria-hidden="true"><use href="#glove"/></svg></span><b>Scroll down</b></button>
+    <nav id="chapters" aria-label="Chapters"></nav>
+    <button id="sound" aria-label="Sound effects" aria-pressed="false" title="Sound on">
       <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 12Q3 10 5 10H10L17 4Q19 2 19 5V27Q19 30 17 28L10 22H5Q3 22 3 20Z"/><g stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"><path class="off" d="M23 13L30 20M23 20L30 13"/><path class="on" d="M23 11Q27 16 23 21M27 6Q35 16 27 26"/></g></svg>
     </button>
-    <dialog id="program" aria-label="Программа вечера">
+    <dialog id="program" aria-label="Tonight’s program">
       <div class="menuArt"><img decoding="async" data-src="art/ticket.webp" alt=""></div>
-      <form method="dialog"><button aria-label="Закрыть программу">Закрыть <i>×</i></button></form>
-      <nav aria-label="Все сцены"></nav>
+      <form method="dialog"><button aria-label="Close program">Close <i>×</i></button></form>
+      <nav aria-label="All scenes"></nav>
     </dialog>
   </main>
   <div id="track" aria-hidden="true"></div>

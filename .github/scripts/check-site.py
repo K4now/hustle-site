@@ -86,6 +86,8 @@ def validate():
     check_preview()
     assets = {"art/entrances/b1.mp4", "art/velvet.svg", "art/onest.woff2", "art/matinee.woff2",
               "art/film/gate-phone.webp", "art/casting.svg", "art/enamels.webp", "art/charms.webp?v=2", "art/style-pips.svg", "art/wardrobe-file.js", PREVIEW}
+    for boss in (1, 44, 0, 3, 6, 7, 41, 48, 49):
+        assets.add(f"art/entrances/lite/b{boss}.mp4")
     for lang in LANGS:
         folder = "" if lang == "ru" else lang + "/"
         for frame in ("shop", "synergy", "shield"):

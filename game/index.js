@@ -133,7 +133,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		const packed = {"index.wasm":["index.wasm.bin?v=a2be1ed6940eae62104c"],"index.pck":["index.pck.part0.bin?v=adf96d9cc7803076e116","index.pck.part1.bin?v=758b3c6fd1a956e12864","index.pck.part2.bin?v=b810797e8053ab1356ab"]}[file];
+		const packed = {"index.wasm":["index.wasm.bin?v=a2be1ed6940eae62104c"],"index.pck":["index.pck.part0.bin?v=b5cb984eab7f03f103c6","index.pck.part1.bin?v=e712fe84226890bc2c93","index.pck.part2.bin?v=2f8e38de61d32576dec0","index.pck.part3.bin?v=4d0fd988afdaef0bc85d"]}[file];
 		async function fetchBundle() {
 			if (!packed) return fetch(file);
 			if (!window.DecompressionStream) throw Error('DecompressionStream is unavailable.');
